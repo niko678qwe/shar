@@ -12,7 +12,7 @@
   const s = document.getElementById("s"), k = location.hash.slice(1, 23);
   if (!/^[\w-]{22}$/.test(k)) { s.textContent = "Ссылка неполная. Попроси прислать её ещё раз."; return; }
   let d;
-  try { const r = await fetch("o.bin?v=68db6098"); if (!r.ok) throw 0; d = new Uint8Array(await r.arrayBuffer()); }
+  try { const r = await fetch("o.bin?v=2c52f167"); if (!r.ok) throw 0; d = new Uint8Array(await r.arrayBuffer()); }
   catch { s.textContent = "Не загрузилось. Проверь интернет и обнови страницу."; return; }
   try {
     const syr = Uint8Array.from(atob(k.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
