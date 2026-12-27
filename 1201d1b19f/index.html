@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#070d1c">
+<meta property="og:title" content="Открытка"><meta property="og:description" content="Лучше со звуком">
+<title>Открытка</title><link rel="icon" href="data:,">
+<style>
+html,body{height:100%;margin:0;overflow:hidden;background:#070d1c}
+#zg{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:radial-gradient(circle at 50% 44%,#14233f 0,#0a1327 38%,#070d1c 70%);color:#c3d5ee;font:19px/1.45 "Alegreya Sans",system-ui,sans-serif;text-align:center;transition:opacity .9s;-webkit-user-select:none;user-select:none}
+#zg.net{opacity:0;pointer-events:none}
+#zg p{margin:0;padding:0 32px;min-height:56px;max-width:340px;box-sizing:border-box}
+#zg .sh{position:relative;width:216px;height:252px}
+#zg .st{position:absolute;left:8px;top:0;width:200px;height:200px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 80%,#24385f 0,#101d38 55%,#0b152b 100%)}
+#zg .bl{position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(190,214,255,.5),inset 0 0 26px rgba(150,190,255,.28);background:radial-gradient(ellipse 34px 20px at 29% 24%,rgba(255,255,255,.42),transparent 72%)}
+#zg svg{position:absolute;left:0;top:0}
+#zg .su{position:absolute;left:-10px;top:200px;transition:transform .7s cubic-bezier(.3,.6,.3,1)}
+#zg i{position:absolute;top:-8px;border-radius:50%;background:#fff;animation:zp linear infinite}
+@keyframes zp{0%{transform:translate3d(0,0,0);opacity:0}12%{opacity:.95}85%{opacity:.9}100%{transform:translate3d(var(--x),205px,0);opacity:0}}
+@media (prefers-reduced-motion:reduce){#zg i{animation-duration:14s!important}}
+</style></head><body>
+<div id="zg" role="status"><div class="sh"><div class="st"><svg class="su" width="220" height="230" viewBox="0 0 220 230" aria-hidden="true"><path fill="#9db8e2" d="M0 22Q34 4 72 15T146 9T220 20V230H0Z"/><path fill="#e6effc" d="M0 30Q44 11 92 24T168 18T220 29V230H0Z"/></svg><div class="bl"></div></div>
+<svg width="216" height="252" viewBox="0 0 216 252" aria-hidden="true"><defs><linearGradient id="zd" x1="0" x2="1"><stop stop-color="#2a130a"/><stop offset=".3" stop-color="#6b3a20"/><stop offset=".7" stop-color="#4a2413"/><stop offset="1" stop-color="#1f0d06"/></linearGradient><linearGradient id="zl" x1="0" x2="1"><stop stop-color="#7d5320"/><stop offset=".35" stop-color="#ffdf9a"/><stop offset=".7" stop-color="#c8924a"/><stop offset="1" stop-color="#6d4719"/></linearGradient></defs><path fill="url(#zd)" d="M42 186Q108 212 174 186Q178 218 190 232Q194 240 186 243Q108 258 30 243Q22 240 26 232Q38 218 42 186Z"/><path fill="none" stroke="url(#zl)" stroke-width="6" stroke-linecap="round" d="M41 184Q108 211 175 184"/><path fill="none" stroke="url(#zl)" stroke-width="2" d="M29 233Q108 253 187 233"/></svg></div>
+<p id="s">Внутри собирается снег…</p></div>
+<script>
+// Открытка зашифрована (AES-GCM), ключ стоит в ссылке после # и на сервер не уходит.
+(async () => {
+  const $ = (q) => document.querySelector(q), zg = $("#zg"), s = $("#s"), st = $("#zg .st"), k = location.hash.slice(1, 23), R = 1988796;
+  const konec = (t) => { s.textContent = t; };
+  // снег идёт сам, сугроб растёт вместе с загрузкой
+  for (let i = 0; i < 26; i++) { const e = document.createElement("i"), r = 2 + Math.random() * 3.5, d = 3.2 + Math.random() * 3.4; e.style.cssText = `left:${Math.random() * 200}px;width:${r}px;height:${r}px;--x:${(Math.random() - .5) * 50}px;animation-duration:${d}s;animation-delay:${-Math.random() * d}s`; st.insertBefore(e, st.firstChild); }
+  const uroven = (q) => { $("#zg .su").style.transform = `translateY(${-28 - 82 * q}px)`; }; uroven(0);
+  if (!/^[\w-]{22}$/.test(k)) return konec("Ссылка неполная. Нужно прислать её ещё раз.");
+  let d;
+  for (let raz = 0; !d; raz++) try {
+    const r = await fetch("o.bin?v=79210cc0"); if (!r.ok) throw 0;
+    const ch = r.body.getReader(), b = new Uint8Array(R); let n = 0;
+    for (;;) { const { done, value } = await ch.read(); if (done) break; b.set(value, n); n += value.length; uroven(n / R * .9); }
+    if (n !== R) throw 0; d = b;
+  } catch { if (raz > 2) return konec("Не загрузилось. Нужен интернет: когда появится, обновить страницу."); await new Promise((f) => setTimeout(f, 900 * (raz + 1))); }
+  let h;
+  try {
+    const syr = Uint8Array.from(atob(k.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+    const kl = await crypto.subtle.importKey("raw", syr, "AES-GCM", false, ["decrypt"]);
+    const o = await crypto.subtle.decrypt({ name: "AES-GCM", iv: d.subarray(0, 12) }, kl, d.subarray(12));
+    h = await new Response(new Blob([o]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+  } catch { return konec("Ссылка неполная. Нужно прислать её ещё раз."); }
+  // открытка строится под заставкой, заставка тает, когда всё готово
+  const x = new DOMParser().parseFromString(h, "text/html"), kod = [...x.querySelectorAll("script")].map((e) => { e.remove(); return e.textContent; });
+  document.head.append(...x.querySelectorAll("style")); document.body.prepend(...x.body.children);
+  const ubrat = () => { uroven(1); setTimeout(() => zg.classList.add("net"), 350); setTimeout(() => zg.remove(), 1400); };
+  const f = $("#f"), sl = new MutationObserver(() => { if (document.body.classList.contains("gotovo") || !f.hidden) { sl.disconnect(); ubrat(); } });
+  sl.observe(document.body, { attributes: true }); sl.observe(f, { attributes: true });
+  await new Promise((q) => setTimeout(q, 60));
+  for (const t of kod) document.body.append(Object.assign(document.createElement("script"), { textContent: t }));
+})();
+</script></body></html>

@@ -2,7 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#070d1c">
-<meta property="og:title" content="Открытка"><meta property="og:description" content="Открой со звуком">
+<meta property="og:title" content="Открытка"><meta property="og:description" content="Лучше со звуком">
 <title>Открытка</title><link rel="icon" href="data:,">
 <style>
 html,body{height:100%;margin:0;overflow:hidden;background:#070d1c}
@@ -24,26 +24,26 @@ html,body{height:100%;margin:0;overflow:hidden;background:#070d1c}
 <script>
 // Открытка зашифрована (AES-GCM), ключ стоит в ссылке после # и на сервер не уходит.
 (async () => {
-  const $ = (q) => document.querySelector(q), zg = $("#zg"), s = $("#s"), st = $("#zg .st"), k = location.hash.slice(1, 23), R = 1509158;
+  const $ = (q) => document.querySelector(q), zg = $("#zg"), s = $("#s"), st = $("#zg .st"), k = location.hash.slice(1, 23), R = 1510341;
   const konec = (t) => { s.textContent = t; };
   // снег идёт сам, сугроб растёт вместе с загрузкой
   for (let i = 0; i < 26; i++) { const e = document.createElement("i"), r = 2 + Math.random() * 3.5, d = 3.2 + Math.random() * 3.4; e.style.cssText = `left:${Math.random() * 200}px;width:${r}px;height:${r}px;--x:${(Math.random() - .5) * 50}px;animation-duration:${d}s;animation-delay:${-Math.random() * d}s`; st.insertBefore(e, st.firstChild); }
   const uroven = (q) => { $("#zg .su").style.transform = `translateY(${-28 - 82 * q}px)`; }; uroven(0);
-  if (!/^[\w-]{22}$/.test(k)) return konec("Ссылка неполная. Попроси прислать её ещё раз.");
+  if (!/^[\w-]{22}$/.test(k)) return konec("Ссылка неполная. Нужно прислать её ещё раз.");
   let d;
   for (let raz = 0; !d; raz++) try {
-    const r = await fetch("o.bin?v=aafdb9a1"); if (!r.ok) throw 0;
+    const r = await fetch("o.bin?v=70d3ded5"); if (!r.ok) throw 0;
     const ch = r.body.getReader(), b = new Uint8Array(R); let n = 0;
     for (;;) { const { done, value } = await ch.read(); if (done) break; b.set(value, n); n += value.length; uroven(n / R * .9); }
     if (n !== R) throw 0; d = b;
-  } catch { if (raz > 2) return konec("Не загрузилось. Проверь интернет и обнови страницу."); await new Promise((f) => setTimeout(f, 900 * (raz + 1))); }
+  } catch { if (raz > 2) return konec("Не загрузилось. Нужен интернет: когда появится, обновить страницу."); await new Promise((f) => setTimeout(f, 900 * (raz + 1))); }
   let h;
   try {
     const syr = Uint8Array.from(atob(k.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
     const kl = await crypto.subtle.importKey("raw", syr, "AES-GCM", false, ["decrypt"]);
     const o = await crypto.subtle.decrypt({ name: "AES-GCM", iv: d.subarray(0, 12) }, kl, d.subarray(12));
     h = await new Response(new Blob([o]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
-  } catch { return konec("Ссылка неполная. Попроси прислать её ещё раз."); }
+  } catch { return konec("Ссылка неполная. Нужно прислать её ещё раз."); }
   // открытка строится под заставкой, заставка тает, когда всё готово
   const x = new DOMParser().parseFromString(h, "text/html"), kod = [...x.querySelectorAll("script")].map((e) => { e.remove(); return e.textContent; });
   document.head.append(...x.querySelectorAll("style")); document.body.prepend(...x.body.children);
