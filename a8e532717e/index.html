@@ -24,7 +24,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:#070d1c}
 <script>
 // Открытка зашифрована (AES-GCM), ключ стоит в ссылке после # и на сервер не уходит.
 (async () => {
-  const $ = (q) => document.querySelector(q), zg = $("#zg"), s = $("#s"), st = $("#zg .st"), k = location.hash.slice(1, 23), R = 2449836;
+  const $ = (q) => document.querySelector(q), zg = $("#zg"), s = $("#s"), st = $("#zg .st"), k = location.hash.slice(1, 23), R = 2450669;
   const konec = (t) => { s.textContent = t; };
   // снег идёт сам, сугроб растёт вместе с загрузкой
   for (let i = 0; i < 26; i++) { const e = document.createElement("i"), r = 2 + Math.random() * 3.5, d = 3.2 + Math.random() * 3.4; e.style.cssText = `left:${Math.random() * 200}px;width:${r}px;height:${r}px;--x:${(Math.random() - .5) * 50}px;animation-duration:${d}s;animation-delay:${-Math.random() * d}s`; st.insertBefore(e, st.firstChild); }
@@ -32,7 +32,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:#070d1c}
   if (!/^[\w-]{22}$/.test(k)) return konec("Ссылка неполная. Нужно прислать её ещё раз.");
   let d;
   for (let raz = 0; !d; raz++) try {
-    const r = await fetch("o.bin?v=3474cd63"); if (!r.ok) throw 0;
+    const r = await fetch("o.bin?v=31577093"); if (!r.ok) throw 0;
     const ch = r.body.getReader(), b = new Uint8Array(R); let n = 0;
     for (;;) { const { done, value } = await ch.read(); if (done) break; b.set(value, n); n += value.length; uroven(n / R * .9); }
     if (n !== R) throw 0; d = b;
