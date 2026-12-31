@@ -32,7 +32,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:#070d1c}
   if (!/^[\w-]{22}$/.test(k)) return konec("Ссылка неполная. Нужно прислать её ещё раз.");
   let d;
   for (let raz = 0; !d; raz++) try {
-    const r = await fetch("o.bin?v=b550c163"); if (!r.ok) throw 0;
+    const r = await fetch("o.bin?v=403748c3"); if (!r.ok) throw 0;
     const ch = r.body.getReader(), b = new Uint8Array(R); let n = 0;
     for (;;) { const { done, value } = await ch.read(); if (done) break; b.set(value, n); n += value.length; uroven(n / R * .9); }
     if (n !== R) throw 0; d = b;
